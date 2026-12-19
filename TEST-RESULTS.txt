@@ -1,0 +1,162 @@
+Media Support 0.6.1 TEST - Jellyfin 12.4.0
+  ContentRequests -> bin/Release/net10.0/Jellyfin.Plugin.MediaSupport.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.11
+PASS six configurable categories
+PASS normalisation
+PASS all mapped kinds exist in Jellyfin 12.4
+PASS unauthenticated board rejected
+PASS owner creates request
+PASS normalized duplicate blocked
+PASS duplicate across related categories
+PASS same-name book allowed
+PASS public board omits identity and credentials
+PASS catalogue links exposed to non-owner
+PASS non-admin private list rejected
+PASS non-admin settings rejected
+PASS non-admin statistics rejected
+PASS non-admin backup rejected
+PASS non-owner edit rejected
+PASS non-owner deletion rejected
+PASS non-admin status change rejected
+PASS self-vote rejected
+PASS idempotent vote
+PASS vote removal
+PASS owner edits pending
+PASS administrator sees request origin
+PASS board includes private rows only for administrators
+PASS snapshot deeply isolates mutable request data
+PASS same year and media kinds load once per scan
+PASS new scan refreshes library data
+PASS administrator accepts
+PASS owner cannot delete accepted
+PASS present library content blocked
+PASS automatic scan archives available
+PASS archived vote rejected
+PASS reload persisted data
+PASS atomic backup exists
+PASS add category without rebuild
+PASS API credentials never returned
+PASS public board never leaks token
+PASS OMDb key saved
+PASS both API credentials omitted from backup
+PASS administrator statistics accurate
+PASS both sources, translated duplicate merged, unique titles retained
+PASS repeat search reuses both provider caches including detail
+PASS provider credentials isolate cached responses
+PASS diagnostic bypasses cached responses
+PASS cache stores success
+PASS cache bounded by LRU
+PASS cache expires
+PASS conflicting external IDs never merged
+PASS unique same title and year merged without conflicting IDs
+PASS ambiguous titles remain separate
+PASS direct IMDb lookup
+PASS both sources with IMDb no result
+PASS TMDB survives OMDb failure
+PASS legacy explicit IMDb endpoint remains compatible
+PASS legacy explicit TMDB endpoint remains compatible
+PASS automatic uses configured TMDB alone
+PASS automatic uses configured IMDb alone
+PASS untrusted poster URLs rejected
+PASS invalid search provider rejected
+PASS OMDb key can be cleared
+PASS admin deletes archived request
+PASS persistent admin delete
+PASS session context includes device and client only
+PASS no session data from another user or device
+PASS issue authentication and administrator isolation
+PASS global report allowed
+PASS invalid report rejected
+PASS media access enforced
+PASS item report created
+PASS no playback fields exposed
+PASS multiple reports counted without merging
+PASS public warning reveals no private context
+PASS non-admin mutation forbidden
+PASS hidden report removed from warning
+PASS resolved warning remains within configured period
+PASS resolved warning expires after twelve days
+PASS rejected warning removed immediately
+PASS file replacement same Jellyfin ID detected
+PASS deleted item report preserved
+PASS ambiguous replacement not automatically linked
+PASS unique replacement relinked, original and status preserved
+PASS manual relink administrator only
+PASS episode related to series and season
+PASS parent warning identifies only season and episode
+PASS issue settings survive restart
+PASS issue statistics available to admin
+PASS administrator deletion persisted
+PASS media report submitted without playback
+PASS device and client retained
+PASS mine lists own global and media reports without server paths or foreign reports
+PASS other users cannot edit or delete personal reports
+PASS personal edit validates fields
+PASS owner can edit own media report
+PASS personal edit preserves status, context and relationship
+PASS owner can edit global report
+PASS owner can delete own global and media reports persistently
+PASS personal list requires authentication
+PASS legacy issue migration preserves remaining data
+PASS legacy playback fields removed on next write
+PASS combined backup excludes keys
+PASS combined restore preserves keys and both stores
+PASS invalid backup refused before writes
+PASS admin diagnostic and backups protected
+PASS admin diagnostic and incomplete backup validation
+PASS administrator can restore actual exported JSON
+PASS English original merges with English
+PASS French original merges with French
+PASS third original language added without others
+PASS unknown original does not invent a language
+PASS unrelated language rejected by backend
+PASS existing language request uses native poster
+PASS poster id not exposed for inaccessible media
+PASS ordinary requests retain external poster behavior
+PASS missing track normalized, inaccessible alternate excluded
+PASS available on accessible alternate version blocked
+PASS existing audio blocked
+PASS audio and subtitles independently checked
+PASS missing track not auto marked available
+PASS added track detected automatically
+PASS same media and user analysed once per scan
+PASS language scan cache isolates users
+PASS next scan reads fresh media streams
+PASS series and season cover only matching descendants
+PASS language duplicate returns existing request for voting
+PASS language request persists after reload
+PASS backup retains language requests
+PASS integration requires user session
+PASS integration rejects server API key
+PASS integration exposes compatible categories
+PASS integration requires external identifier
+PASS integration rejects incompatible category
+PASS integration rejects existing content with machine-readable code
+PASS integration creates content request
+PASS integration keeps connected owner and pending status
+PASS integration duplicate returns existing id without voting
+PASS integration fills missing title and year from exact metadata
+PASS integrity validates persisted stores
+PASS integrity detects corruption without modifying data
+PASS ordinary write blocks damaged store
+PASS integrity recovers after manual restore
+PASS issue write blocks damaged store
+PASS explicit valid restore recovers both stores and preserves damaged files
+PASS recovery preserves data
+PASS issue snapshots are isolated
+PASS integrity endpoint administrator only
+PASS modular page assets render inline
+ALL TESTS PASSED
+PASS UI: unchanged card preserved during vote refresh
+PASS UI: French/English/other/unknown VO, deduplication and native poster fallback
+PASS UI: existing media search, original language, available tracks disabled, missing audio request
+PASS UI: admin board avoids redundant private-list fetch
+PASS UI: centralized statistics, independent errors, masked credentials without sending placeholders, diagnostic and backup tab
+PASS UI: rebuilt menu, duplicate prevention, logout, public external links, centered detail form and personal reports
+PASS UI: globals, admin workflow, anonymous warnings, native actionSheet injection, issue submission
+PASS UI: safe title rendering, vote, TMDB form, unified search, admin statistics and isolation, OMDb settings, manual category, category creation

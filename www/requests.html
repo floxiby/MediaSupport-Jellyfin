@@ -1,0 +1,104 @@
+<div class="cr-board" data-cr-board>
+<style>
+.cr-board{max-width:1220px;margin:0 auto;padding:1.2rem 0 3rem;color:inherit}
+.cr-board *{box-sizing:border-box}.cr-board [hidden]{display:none!important}
+.cr-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.cr-head h1{font-size:2rem;margin:0 0 .35rem;font-weight:650}.cr-muted{opacity:.72;font-size:.92em}
+.cr-button{color:inherit;background:rgba(128,128,128,.15);border:1px solid rgba(128,128,128,.3);border-radius:8px;padding:.65rem .95rem;font:inherit;cursor:pointer;line-height:1.3}
+.cr-button:hover{background:rgba(128,128,128,.28)}.cr-button:disabled{opacity:.45;cursor:default}
+.cr-primary{background:#087faf;color:white;border-color:#087faf;font-weight:650}.cr-primary:hover{background:#096b94}
+.cr-tabs,.cr-filters,.cr-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.cr-tabs{border-bottom:1px solid rgba(128,128,128,.32);margin-bottom:1rem}
+.cr-tabs button{border:0;border-radius:0;background:transparent;padding:.85rem 1rem;opacity:.72;border-bottom:3px solid transparent}
+.cr-tabs button[aria-selected=true]{opacity:1;border-color:#00a4dc;font-weight:650}
+.cr-filters{margin:.8rem 0 1.4rem}.cr-filters input{flex:1;min-width:160px}
+.cr-board input,.cr-board select{font:inherit;color:inherit;background:rgba(128,128,128,.12);padding:.65rem .7rem;border:1px solid rgba(128,128,128,.4);border-radius:7px;min-width:0;max-width:100%}
+.cr-board select option{background:#282828;color:#eee}
+.cr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1rem}
+.cr-card{display:flex;gap:1rem;align-items:stretch;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.07);border-radius:11px;padding:.8rem;min-height:180px;overflow:hidden}
+.cr-poster{width:91px;aspect-ratio:2/3;align-self:flex-start;border-radius:5px;flex-shrink:0;object-fit:cover;display:grid;place-items:center;background:rgba(128,128,128,.18);color:inherit;opacity:.85}
+.cr-card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.45rem}.cr-card h3{margin:0;font-size:1.12rem;overflow-wrap:anywhere;line-height:1.25}
+.cr-status{align-self:flex-start;border-radius:99px;background:rgba(128,128,128,.18);font-size:.8rem;padding:.28rem .65rem}
+.cr-status[data-status=pending]{background:#e2a72a28;color:#e3b65a}.cr-status[data-status=accepted]{background:#008fd52d;color:#67bae8}.cr-status[data-status=available]{background:#43b58133;color:#65c99a}.cr-status[data-status=refused]{background:#d85c5c28;color:#e98686}
+.cr-card .cr-actions{margin-top:auto;gap:.35rem}.cr-card .cr-button{font-size:.81rem;padding:.4rem .55rem}.cr-vote[aria-pressed=true]{border-color:#00a4dc;color:#39b4e8}
+.cr-external{display:flex;gap:.45rem;flex-wrap:wrap;font-size:.81rem}.cr-external a{color:inherit;text-decoration:underline;text-underline-offset:2px}.cr-external a:hover{color:#39b4e8}
+.cr-admin{border-top:1px solid rgba(128,128,128,.25);padding-top:.45rem;display:grid;gap:.4rem;overflow-wrap:anywhere}
+.cr-form{border:1px solid rgba(128,128,128,.35);padding:1.15rem;border-radius:11px;margin:0 0 1.25rem;background:rgba(128,128,128,.07)}
+.cr-form h2{margin:0 0 1rem;font-size:1.25rem}.cr-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:.9rem;margin:1rem 0}
+.cr-field{display:flex;flex-direction:column;gap:.36rem;font-size:.92rem}.cr-field input,.cr-field select{width:100%}
+.cr-search-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.cr-search-row input{flex:1;min-width:120px}
+.cr-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.55rem;max-height:300px;overflow:auto;margin:.65rem 0}
+.cr-result{display:flex;text-align:left;gap:.7rem;align-items:center;padding:.5rem;min-height:78px}.cr-result .cr-poster{width:42px}
+.cr-msg{min-height:1.3rem;margin:.5rem 0;color:inherit;overflow-wrap:anywhere}.cr-msg[data-error=true]{color:#e98686}
+.cr-empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;opacity:.7}.cr-credit{margin-top:2rem;font-size:.77rem;opacity:.7}
+.cr-stats-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.cr-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.75rem;margin:.75rem 0 1.25rem}
+.cr-stat-panel,.cr-stat-metric{border:1px solid #8885;border-radius:10px;padding:1rem;background:#8881;min-width:0}
+.cr-stat-metric strong{display:block;font-size:1.75rem;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.cr-stat-detail{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.cr-stat-panel h3{margin:0 0 .85rem;font-size:1.05rem}
+.cr-stat-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem;margin:.75rem 0;align-items:center;overflow-wrap:anywhere;font-size:.92em}
+.cr-stat-bar{grid-column:1/-1;background:#8883;height:5px;border-radius:4px;overflow:hidden}
+.cr-stat-bar div{background:#00a4dc;height:100%;border-radius:4px}
+@media(max-width:520px){.cr-head h1{font-size:1.6rem}.cr-head .cr-primary{width:100%}.cr-tabs button{padding:.7rem .55rem}.cr-card{min-height:155px}.cr-poster{width:75px}}
+</style>
+<div class="cr-head"><div><h1>Demande de contenu</h1><div class="cr-muted">Proposer du contenu et soutenir les demandes des autres utilisateurs.</div></div><div class="cr-actions"><button class="cr-button cr-primary" data-new type="button" disabled>+ Nouveau contenu</button><button class="cr-button" data-new-language type="button" disabled>+ Demander une langue</button></div></div>
+<section class="cr-form" data-form hidden aria-label="Nouvelle demande">
+<h2 data-form-title>Nouvelle demande</h2>
+<form data-entry>
+<label class="cr-field">Catégorie<select name="categoryId" required></select></label>
+<div data-lookup>
+<div class="cr-search-row" style="margin-top:1rem"><input data-query type="search" placeholder="Titre, identifiant IMDb ou TMDB" aria-label="Rechercher un contenu" maxlength="200"><button class="cr-button" data-search type="button">Rechercher</button></div>
+
+<div class="cr-results" data-results></div>
+</div>
+<div class="cr-fields">
+<label class="cr-field">Titre *<input name="title" required maxlength="250"></label>
+<label class="cr-field">Année *<input name="year" type="number" min="1" max="2099" required></label>
+<label class="cr-field">Identifiant IMDb<input name="imdbId" placeholder="tt1234567" maxlength="14"></label>
+<label class="cr-field" data-tmdb-id>Identifiant TMDB<input name="tmdbId" inputmode="numeric" placeholder="123456" maxlength="10"></label>
+<label class="cr-field" data-tmdb-kind>Type TMDB<select name="tmdbKind"><option value="movie">Film</option><option value="tv">Série</option></select></label>
+</div>
+<div class="cr-msg" data-form-message role="status" aria-live="polite"></div>
+<div class="cr-actions"><button type="submit" class="cr-button cr-primary" data-submit>Envoyer la demande</button><button type="button" class="cr-button" data-cancel>Annuler</button></div>
+</form>
+</section>
+<section class="cr-form" data-language-form hidden aria-label="Demander une langue">
+<h2 data-language-title>Demander une langue</h2>
+<div class="cr-search-row"><input data-library-query type="search" placeholder="Rechercher dans Jellyfin" aria-label="Contenu existant"><button class="cr-button" data-library-search type="button">Rechercher</button></div>
+<div data-library-results class="cr-results"></div>
+<form data-language-entry>
+<strong data-library-selected></strong>
+<div class="cr-fields" data-language-fields hidden>
+<label class="cr-field">Piste<select name="requestType"><option value="audio">Audio</option><option value="subtitle">Sous-titres</option></select></label>
+<label class="cr-field">Langue souhaitée<select name="trackLanguage" required></select></label>
+</div>
+<p class="cr-muted" data-language-coverage></p>
+<div class="cr-msg" data-language-message role="status" aria-live="polite"></div>
+<div class="cr-actions"><button class="cr-button cr-primary" data-language-submit type="submit" disabled>Envoyer la demande</button><button class="cr-button" data-language-cancel type="button">Annuler</button></div>
+</form>
+</section>
+<nav class="cr-tabs" aria-label="Liste des demandes">
+<button type="button" class="cr-button" data-tab="active" aria-selected="true">En cours</button>
+<button type="button" class="cr-button" data-tab="mine" aria-selected="false">Mes demandes</button>
+<button type="button" class="cr-button" data-tab="archive" aria-selected="false">Archives</button>
+<button type="button" class="cr-button" data-tab="stats" aria-selected="false" hidden>Statistiques</button>
+</nav>
+<div class="cr-filters" data-filters>
+<input data-filter type="search" placeholder="Filtrer par titre" aria-label="Filtrer par titre">
+<select data-category-filter aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select>
+<select data-status-filter aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="accepted">Acceptée</option><option value="refused">Refusée</option><option value="available">Disponible</option></select>
+<select data-sort aria-label="Trier les demandes"><option value="recent">Plus récentes</option><option value="votes">Plus soutenues</option><option value="title">Titre A–Z</option></select>
+<button class="cr-button" data-refresh type="button">Actualiser</button>
+</div>
+<div class="cr-msg" role="status" aria-live="polite" data-message>Chargement…</div>
+<div data-cards class="cr-cards"></div>
+<section data-stats hidden aria-label="Statistiques des demandes">
+<div class="cr-stats-head"><p class="cr-muted">Toutes les demandes conservées, y compris les archives. Les demandes supprimées ne sont pas comptabilisées.</p><button class="cr-button" type="button" data-stats-refresh>Actualiser</button></div>
+<div class="cr-stat-grid" data-stat-summary></div>
+<div class="cr-stat-grid cr-stat-detail"><section class="cr-stat-panel"><h3>Par type de demande</h3><div data-stat-types></div></section><section class="cr-stat-panel"><h3>Par catégorie</h3><div data-stat-categories></div></section><section class="cr-stat-panel"><h3>Demandes par mois</h3><div data-stat-months></div></section><section class="cr-stat-panel"><h3>Par demandeur</h3><div data-stat-users></div></section></div>
+</section>
+<p class="cr-credit" data-imdb-credit hidden>Données IMDb via <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb</a>.</p>
+<p class="cr-credit" data-credit hidden><a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img alt="The Movie Database" width="104" style="vertical-align:middle;margin-right:.65rem" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDIzLjA0IDM1LjQiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDp1cmwoI2xpbmVhci1ncmFkaWVudCk7fTwvc3R5bGU+PGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQiIHkxPSIxNy43IiB4Mj0iNDIzLjA0IiB5Mj0iMTcuNyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzkwY2VhMSIvPjxzdG9wIG9mZnNldD0iMC41NiIgc3RvcC1jb2xvcj0iIzNjYmVjOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYjNlNSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjx0aXRsZT5Bc3NldCAxPC90aXRsZT48ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIj48ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIyNy41LDBoOC45bDguNzUsMjMuMmguMUwyNTQuMTUsMGg4LjM1TDI0Ny45LDM1LjRoLTYuMjVabTQ2LjYsMGg3LjhWMzUuNGgtNy44Wm0yMi4yLDBoMjQuMDVWNy4ySDMwNC4xdjYuNmgxNS4zNVYyMUgzMDQuMXY3LjJoMTcuMTV2Ny4ySDI5Ni4zWm01NSwwSDM2M2EzMy41NCwzMy41NCwwLDAsMSw4LjA3LDFBMTguNTUsMTguNTUsMCwwLDEsMzc3Ljc1LDRhMTUuMSwxNS4xLDAsMCwxLDQuNTIsNS41M0ExOC41LDE4LjUsMCwwLDEsMzg0LDE3LjhhMTYuOTEsMTYuOTEsMCwwLDEtMS42Myw3LjU4LDE2LjM3LDE2LjM3LDAsMCwxLTQuMzcsNS41LDE5LjUyLDE5LjUyLDAsMCwxLTYuMzUsMy4zN0EyNC41OSwyNC41OSwwLDAsMSwzNjQsMzUuNEgzNTEuMjlabTcuODEsMjguMmg0YTIxLjU3LDIxLjU3LDAsMCwwLDUtLjU1LDEwLjg3LDEwLjg3LDAsMCwwLDQtMS44Myw4LjY5LDguNjksMCwwLDAsMi42Ny0zLjM0LDExLjkyLDExLjkyLDAsMCwwLDEtNS4wOCw5Ljg3LDkuODcsMCwwLDAtMS00LjUyLDksOSwwLDAsMC0yLjYyLTMuMTgsMTEuNjgsMTEuNjgsMCwwLDAtMy44OC0xLjg4LDE3LjQzLDE3LjQzLDAsMCwwLTQuNjctLjYyaC00LjZaTTM5NS4yNCwwaDEzLjJhMzQuNDIsMzQuNDIsMCwwLDEsNC42My4zMiwxMi45LDEyLjksMCwwLDEsNC4xNywxLjMsNy44OCw3Ljg4LDAsMCwxLDMsMi43M0E4LjM0LDguMzQsMCwwLDEsNDIxLjM5LDlhNy40Miw3LjQyLDAsMCwxLTEuNjcsNSw5LjI4LDkuMjgsMCwwLDEtNC40MywyLjgydi4xYTEwLDEwLDAsMCwxLDMuMTgsMSw4LjM4LDguMzgsMCwwLDEsMi40NSwxLjg1LDcuNzksNy43OSwwLDAsMSwxLjU3LDIuNjIsOS4xNiw5LjE2LDAsMCwxLC41NSwzLjIsOC41Miw4LjUyLDAsMCwxLTEuMiw0LjY4LDkuNDIsOS40MiwwLDAsMS0zLjEsMywxMy4zOCwxMy4zOCwwLDAsMS00LjI3LDEuNjUsMjMuMTEsMjMuMTEsMCwwLDEtNC43My41aC0xNC41Wk00MDMsMTQuMTVoNS42NWE4LjE2LDguMTYsMCwwLDAsMS43OC0uMkE0Ljc4LDQuNzgsMCwwLDAsNDEyLDEzLjNhMy4zNCwzLjM0LDAsMCwwLDEuMTMtMS4yLDMuNjMsMy42MywwLDAsMCwuNDItMS44LDMuMjIsMy4yMiwwLDAsMC0uNDctMS44MiwzLjMzLDMuMzMsMCwwLDAtMS4yMy0xLjEzLDUuNzcsNS43NywwLDAsMC0xLjctLjU4LDEwLjc5LDEwLjc5LDAsMCwwLTEuODUtLjE3SDQwM1ptMCwxNC42NWg3YTguOTEsOC45MSwwLDAsMCwxLjgzLS4yLDQuNzgsNC43OCwwLDAsMCwxLjY3LS43LDQsNCwwLDAsMCwxLjIzLTEuMywzLjcxLDMuNzEsMCwwLDAsLjQ3LTIsMy4xMywzLjEzLDAsMCwwLS42Mi0yQTQsNCwwLDAsMCw0MTMsMjEuNDUsNy44Myw3LjgzLDAsMCwwLDQxMSwyMC45YTE1LjEyLDE1LjEyLDAsMCwwLTIuMDUtLjE1SDQwM1ptLTE5OSw2LjUzSDIwNWExNy42NiwxNy42NiwwLDAsMCwxNy42Ni0xNy42NmgwQTE3LjY3LDE3LjY3LDAsMCwwLDIwNSwwaC0uOTFBMTcuNjcsMTcuNjcsMCwwLDAsMTg2LjQsMTcuNjdoMEExNy42NiwxNy42NiwwLDAsMCwyMDQuMDYsMzUuMzNaTTEwLjEsNi45SDBWMEgyOFY2LjlIMTcuOVYzNS40SDEwLjFaTTM5LDBoNy44VjEzLjJINjEuOVYwaDcuOFYzNS40SDYxLjlWMjAuMUg0Ni43NVYzNS40SDM5Wk04MC4yLDBoMjRWNy4ySDg4djYuNmgxNS4zNVYyMUg4OHY3LjJoMTcuMTV2Ny4yaC0yNVptNTUsMEgxNDdsOC4xNSwyMy4xaC4xTDE2My40NSwwSDE3NS4yVjM1LjRoLTcuOFY4LjI1aC0uMUwxNTgsMzUuNGgtNS45NWwtOS0yNy4xNUgxNDNWMzUuNGgtNy44WiIvPjwvZz48L2c+PC9zdmc+"></a> This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<!--MEDIA_SUPPORT_SCRIPT-->
+</div>

@@ -1,0 +1,127 @@
+<!DOCTYPE html><html><head><title>Media Support</title></head><body>
+<div id="contentRequestsConfig" class="page type-interior pluginConfigurationPage" data-role="page">
+<div data-role="content"><div class="content-primary">
+<style>
+#contentRequestsConfig [hidden]{display:none!important}
+#contentRequestsConfig .crc-panel{border:1px solid #8886;border-radius:10px;padding:1rem;margin:1rem 0}
+#contentRequestsConfig .crc-line{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+#contentRequestsConfig input:not([type=checkbox]),#contentRequestsConfig select{font:inherit;padding:.6rem;border:1px solid #8889;background:transparent;color:inherit;border-radius:6px;max-width:100%;min-width:0}
+#contentRequestsConfig select option{background:#222;color:#eee}
+#contentRequestsConfig .crc-cat{border-bottom:1px solid #8885;padding:.75rem 0;display:grid;gap:.6rem}
+#contentRequestsConfig .crc-kinds{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+#contentRequestsConfig .crc-kinds label{font-size:.85em}
+#contentRequestsConfig .crc-label{display:flex;flex-direction:column;gap:.3rem;flex:1;min-width:150px}
+#contentRequestsConfig .crc-btn{font:inherit;color:inherit;border:1px solid #8887;background:#8882;border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+#contentRequestsConfig .crc-primary{background:#0087b9;color:white;font-weight:600}
+#contentRequestsConfig .crc-tabs{border-bottom:1px solid #8886;margin:1rem 0}#contentRequestsConfig .crc-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}#contentRequestsConfig .crc-tabs button[aria-selected=true]{border-color:#00a4dc;font-weight:600}#contentRequestsConfig .crc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.65rem}#contentRequestsConfig .crc-metric{border:1px solid #8885;border-radius:8px;padding:.8rem;background:#8881}#contentRequestsConfig .crc-metric strong{display:block;font-size:1.55rem;margin-top:.3rem}#contentRequestsConfig .crc-bar{height:5px;background:#8883;border-radius:4px;margin:.3rem 0 .65rem;overflow:hidden}#contentRequestsConfig .crc-bar span{display:block;height:100%;background:#00a4dc}#contentRequestsConfig .crc-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.8rem}#contentRequestsConfig .crc-credential-ready{color:#65cc9a;font-weight:600}#contentRequestsConfig input:placeholder-shown::placeholder{opacity:1;color:inherit}#contentRequestsConfig .crc-msg{min-height:1.5rem;overflow-wrap:anywhere}
+</style>
+<h2>Media Support</h2>
+<div class="crc-line"><button class="crc-btn" data-open>Ouvrir les demandes</button><button class="crc-btn" data-open-issues>Ouvrir les signalements</button><button class="crc-btn" data-refresh>Recharger</button></div>
+<p class="crc-msg" role="status" data-message>Chargement…</p>
+<nav class="crc-line crc-tabs" aria-label="Configuration Media Support">
+<button class="crc-btn" data-tab="general" aria-selected="true">Général</button>
+<button class="crc-btn" data-tab="stats" aria-selected="false">Statistiques</button>
+<button class="crc-btn" data-tab="diagnostic" aria-selected="false">Diagnostic</button>
+<button class="crc-btn" data-tab="backup" aria-selected="false">Sauvegarde</button>
+</nav>
+<div data-body data-pane="general" hidden>
+<section class="crc-panel">
+<h3>Sources de recherche</h3>
+<p>Les deux sources configurées sont interrogées simultanément. Les résultats sont fusionnés.</p>
+<h4>IMDb via OMDb</h4>
+<p id="crc-imdb-state" data-imdb-state role="status"></p>
+<label class="crc-label">Clé API OMDb<input data-imdb-key type="password" maxlength="128" autocomplete="new-password" placeholder="Saisir une clé API" aria-describedby="crc-imdb-state"></label>
+<label><input data-clear-imdb type="checkbox"> Effacer la clé existante</label>
+<p><a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener noreferrer">Obtenir une clé OMDb</a>. OMDb est un fournisseur indépendant, basé notamment sur les identifiants IMDb.</p>
+<h4>TMDB</h4>
+<p id="crc-token-state" data-token-state role="status"></p>
+<label class="crc-label">Jeton API de lecture TMDB (Bearer)<input data-token type="password" maxlength="4096" autocomplete="new-password" placeholder="Saisir un jeton API" aria-describedby="crc-token-state"></label>
+<label><input data-clear-token type="checkbox"> Effacer le jeton existant</label>
+<label class="crc-label">Langue des résultats<input data-language maxlength="5" placeholder="fr-FR"></label>
+<p>TMDB prend en charge les films et séries. Pour les livres et contenus non référencés, la saisie manuelle reste disponible. <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer">Obtenir un jeton TMDB</a>.</p>
+</section>
+<section class="crc-panel">
+<h3>Catégories</h3>
+<p>Les catégories sont indépendantes des types Jellyfin. Choisissez les types à contrôler pour les doublons et la disponibilité. Désactivez une catégorie utilisée plutôt que de la supprimer.</p>
+<div data-categories></div>
+<button class="crc-btn" data-add>Ajouter une catégorie</button>
+</section>
+<section class="crc-panel">
+<h3>Détection automatique</h3>
+<label><input data-auto type="checkbox"> Détecter automatiquement les contenus ajoutés</label>
+<label class="crc-label">Intervalle entre les scans (minutes)<input data-interval type="number" min="5" max="1440"></label>
+<button class="crc-btn" data-scan>Analyser maintenant</button>
+</section>
+<section class="crc-panel"><h3>Signalements</h3><label class="crc-label">Durée d’affichage après résolution (jours)<input data-days type="number" min="0" max="365"></label></section>
+<button class="crc-btn crc-primary" data-save>Enregistrer les paramètres</button>
+</div>
+<section data-pane="stats" hidden><div data-stat-requests></div><div data-stat-issues></div></section>
+<section data-pane="diagnostic" hidden><div data-diagnostics class="crc-grid"></div><p>Le statut des API est vérifié sur demande. Aucun jeton ni clé ne s’affiche.</p><button class="crc-btn" data-test-sources>Tester IMDb et TMDB</button> <button class="crc-btn" data-refresh-diagnostic>Actualiser le diagnostic</button><p data-test-result role="status"></p></section>
+<section data-pane="backup" hidden class="crc-panel"><h3>Sauvegarde et restauration</h3><p>Export JSON des demandes, votes, signalements, historique et paramètres. Les clés API sont exclues et restent inchangées lors de la restauration. Le fichier contient des données privées (auteurs, chemins de fichiers).</p><button class="crc-btn" data-backup>Exporter la sauvegarde</button><hr><p>La restauration remplace les données actuelles. Téléchargez d’abord une sauvegarde.</p><input type="file" data-restore-file accept=".json,application/json"><button class="crc-btn" data-restore>Restaurer la sauvegarde</button></section>
+</div></div>
+<script>
+(function(){
+ const page=document.querySelector('#contentRequestsConfig');if(!page||page.dataset.crReady)return;page.dataset.crReady='1';
+ const $=s=>page.querySelector(s),el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+ const msg=(t,error=false)=>{$('[data-message]').textContent=t;$('[data-message]').style.color=error?'#e98686':''};
+ let categories=[],kinds=[],busy=false,tab='general',epoch=0;
+ function api(path,method='GET',body){const a=window.ApiClient;if(!a?.accessToken?.())throw Error('Session indisponible.');return fetch(a.getUrl(path.startsWith('MediaSupport/')?path:'ContentRequests/'+path),{method,headers:{Authorization:'MediaBrowser Token="'+a.accessToken()+'"','Accept':'application/json',...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',credentials:'same-origin'})}
+ async function req(path,method='GET',body){const token=window.ApiClient?.accessToken?.();const r=await api(path,method,body),d=await r.json().catch(()=>({}));if(window.ApiClient?.accessToken?.()!==token)throw Error('La session a changé.');if(!r.ok)throw Error(d.error||d.title||('HTTP '+r.status));return d}
+ const modes={none:'Aucune (saisie manuelle)',movie:'Films',tv:'Séries',both:'Films et séries'};
+ const labels={Movie:'Film',Series:'Série',Video:'Vidéo',Book:'Livre',AudioBook:'Livre audio',Episode:'Épisode',Season:'Saison',BoxSet:'Collection',MusicAlbum:'Album',Audio:'Audio',MusicVideo:'Clip',Photo:'Photo',Trailer:'Bande-annonce'};
+ const button=(t,fn)=>{const n=el('button',t);n.type='button';n.className='crc-btn';n.onclick=fn;return n};
+ function draw(){
+  const target=$('[data-categories]');target.replaceChildren();
+  categories.forEach((c,i)=>{
+   const box=el('div');box.className='crc-cat';const line=el('div');line.className='crc-line';
+   const title=el('label','Nom');title.className='crc-label';const inp=el('input');inp.value=c.name;inp.maxLength=80;inp.oninput=()=>c.name=inp.value;title.append(inp);
+   const src=el('label','Types de recherche');src.className='crc-label';const select=el('select');for(const [key,value] of Object.entries(modes)){const o=el('option',value);o.value=key;select.append(o)}select.value=c.tmdbMode;select.onchange=()=>c.tmdbMode=select.value;src.append(select);
+   const active=el('label');const chk=el('input');chk.type='checkbox';chk.checked=c.enabled;chk.onchange=()=>c.enabled=chk.checked;active.append(chk,document.createTextNode(' Active'));
+   const up=button('↑',()=>{if(i>0){[categories[i-1],categories[i]]=[categories[i],categories[i-1]];draw()}});up.disabled=i===0;up.setAttribute('aria-label','Monter');
+   const down=button('↓',()=>{if(i<categories.length-1){[categories[i+1],categories[i]]=[categories[i],categories[i+1]];draw()}});down.disabled=i===categories.length-1;down.setAttribute('aria-label','Descendre');
+   line.append(title,src,active,up,down,button('Retirer',()=>{if(confirm('Retirer cette catégorie ? Une catégorie déjà utilisée ne pourra pas être supprimée.')){categories.splice(i,1);draw()}}));
+   const checks=el('div');checks.className='crc-kinds';for(const kind of kinds){const label=el('label'),check=el('input');check.type='checkbox';check.checked=c.itemKinds.includes(kind);check.onchange=()=>{c.itemKinds=check.checked?[...new Set([...c.itemKinds,kind])]:c.itemKinds.filter(k=>k!==kind)};label.append(check,document.createTextNode(' '+(labels[kind]||kind)));checks.append(label)}
+   box.append(line,checks);target.append(box);
+  });
+ }
+ $('[data-add]').onclick=()=>{categories.push({id:'cat-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),name:'Nouvelle catégorie',enabled:true,tmdbMode:'none',itemKinds:['Video']});draw()};
+ function credential(inputSelector,clearSelector,stateSelector,configured,kind){
+  const input=$(inputSelector),clear=$(clearSelector),state=$(stateSelector);
+  input.value='';clear.checked=false;input.disabled=false;clear.disabled=!configured;
+  const feminine=kind==='Clé API';state.textContent=configured?(feminine?'Clé API enregistrée.':'Jeton API enregistré.')+' Valeur masquée par sécurité. Saisissez une nouvelle valeur uniquement pour la remplacer.':feminine?'Aucune clé API enregistrée.':'Aucun jeton API enregistré.';
+  state.classList.toggle('crc-credential-ready',configured);
+  const placeholder=configured?'•••••••••••••••• '+(feminine?'(clé enregistrée)':'(jeton enregistré)'):'Saisir '+(kind==='Clé API'?'une clé API':'un jeton API');
+  input.placeholder=placeholder;
+  clear.onchange=()=>{input.disabled=clear.checked;if(clear.checked){input.value='';input.placeholder='Sera effacé à l’enregistrement'}else input.placeholder=placeholder};
+ }
+ async function load(){const current=++epoch;try{const [d,i]=await Promise.all([req('admin/settings'),req('MediaSupport/issues/admin/settings')]);if(current!==epoch)return;$('[data-days]').value=i.resolvedDays;categories=d.categories;kinds=d.allowedKinds;credential('[data-imdb-key]','[data-clear-imdb]','[data-imdb-state]',d.imdbConfigured,'Clé API');credential('[data-token]','[data-clear-token]','[data-token-state]',d.tmdbConfigured,'Jeton API');$('[data-language]').value=d.language;$('[data-interval]').value=d.scanMinutes;$('[data-auto]').checked=d.autoDetect;draw();$('[data-body]').hidden=tab!=='general';msg('')}catch(e){if(current===epoch){$('[data-body]').hidden=true;msg(e.message,true)}}}
+ $('[data-save]').onclick=async()=>{if(busy)return;const days=Number($('[data-days]').value);if(!Number.isInteger(days)||days<0||days>365){msg('Durée invalide (0 à 365 jours).',true);return}busy=true;try{await req('admin/settings','PUT',{categories,tmdbToken:$('[data-token]').value.trim()||null,clearTmdbToken:$('[data-clear-token]').checked,omdbKey:$('[data-imdb-key]').value.trim()||null,clearOmdbKey:$('[data-clear-imdb]').checked,language:$('[data-language]').value,scanMinutes:Number($('[data-interval]').value),autoDetect:$('[data-auto]').checked});await req('MediaSupport/issues/admin/settings','PUT',{days});await load();msg('Paramètres enregistrés.')}catch(e){msg(e.message,true)}finally{busy=false}};
+ $('[data-scan]').onclick=async()=>{if(busy)return;busy=true;msg('Analyse en cours…');try{const d=await req('admin/scan','POST');msg(d.updated+' demande(s) passée(s) à Disponible.')}catch(e){msg(e.message,true)}finally{busy=false}};
+ $('[data-backup]').onclick=async()=>{try{const r=await api('MediaSupport/admin/backup');if(!r.ok)throw Error('HTTP '+r.status);const url=URL.createObjectURL(await r.blob()),a=el('a');a.href=url;a.download='media-support-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){msg(e.message,true)}};
+ $('[data-open]').onclick=()=>{location.hash='#/userpluginsettings.html?pageUrl=/ContentRequests/page'};
+ $('[data-open-issues]').onclick=()=>{location.hash='#/userpluginsettings.html?pageUrl=/MediaSupport/issues/page'};
+ const requestStatus={pending:'En attente',accepted:'Acceptées',refused:'Refusées',available:'Disponibles'};
+ const issueStatus={open:'Ouverts',progress:'En cours',waiting:'En attente d’infos',resolved:'Résolus',rejected:'Rejetés'};
+ function renderStats(target,title,data,status,extras,groups){
+  target.replaceChildren();target.append(el('h3',title));const grid=el('div');grid.className='crc-grid';
+  for(const [name,count] of [['Total',data.total],...Object.entries(status).map(([k,v])=>[v,data.statuses?.[k]||0]),...extras]){const card=el('div');card.className='crc-metric';card.append(el('span',name),el('strong',String(count??0)));grid.append(card)}
+  target.append(grid);const detail=el('div');detail.className='crc-detail';
+  for(const [name,entries,format] of groups){const panel=el('section');panel.className='crc-panel';panel.append(el('h4',name));const max=Math.max(1,...(entries||[]).map(x=>x.count));if(!entries?.length)panel.append(el('p','Aucune donnée'));for(const x of entries||[]){const row=el('div');row.className='crc-line';row.append(el('span',format(x)),el('strong',String(x.count)));const bar=el('div');bar.className='crc-bar';const fill=el('span');fill.style.width=(100*x.count/max)+'%';bar.append(fill);panel.append(row,bar)}detail.append(panel)}target.append(detail);
+ }
+ const months=x=>String(x.month).split('-').reverse().join('/');
+ async function loadStats(){const e=++epoch;const a=$('[data-stat-requests]'),b=$('[data-stat-issues]');a.textContent='Chargement des demandes…';b.textContent='Chargement des signalements…';
+ await Promise.all([
+ req('admin/statistics').then(d=>{if(e===epoch)renderStats(a,'Demandes de contenu',d,requestStatus,[['Votes',d.votes],['Demandeurs',d.requesters],['Votants',d.voters]],[['Par type de demande',d.byType||[],x=>({content:'Nouveau contenu',audio:'Audio',subtitle:'Sous-titres'}[x.name]||x.name)],['Par catégorie',d.byCategory,x=>x.name],['Par utilisateur',d.byUser,x=>x.name],['Six derniers mois',d.byMonth,months]])}).catch(err=>{if(e===epoch)a.textContent='Demandes : '+err.message}),
+ req('MediaSupport/issues/admin/statistics').then(d=>{if(e===epoch)renderStats(b,'Signalements',d,issueStatus,[['Masqués',d.hidden],['Contenus absents',d.missing]],[['Par type de média',d.byType,x=>labels[x.name]||x.name],['Par utilisateur',d.byUser,x=>x.name],['Six derniers mois',d.byMonth,months],['Contenus les plus signalés',d.top,x=>x.name]])}).catch(err=>{if(e===epoch)b.textContent='Signalements : '+err.message})
+ ]);}
+ $('[data-refresh-diagnostic]').onclick=()=>loadDiagnostic();
+ async function loadDiagnostic(){const e=++epoch;const target=$('[data-diagnostics]');target.textContent='Chargement…';try{const d=await req('MediaSupport/admin/diagnostic');if(e!==epoch)return;target.replaceChildren();const state=v=>v?'Enregistrement réussi':'Non confirmé';for(const [name,value] of [['Version serveur',d.version],['Plugin Pages',state(d.pluginPages)],['JavaScript Injector',state(d.injector)],['JavaScript chargé sur ce client',window.__mediaSupportVersion||'Non détecté'],['IMDb',d.imdbConfigured?'Configuré':'Non configuré'],['TMDB',d.tmdbConfigured?'Configuré':'Non configuré'],['Dernière analyse depuis le démarrage',d.lastScan?new Date(d.lastScan).toLocaleString('fr-FR'):'Aucune'],['Demandes',d.requests],['Signalements',d.reports],['Intégrité des données',d.integrity?(d.integrity.ok?'Données cohérentes':'Échec du contrôle'):'Non vérifiée'],['Dernier contrôle',d.integrity?.checkedAt?new Date(d.integrity.checkedAt).toLocaleString('fr-FR'):'Non disponible'],['Cache IMDb',d.cache?.imdb?d.cache.imdb.entries+' entrées · '+d.cache.imdb.hits+' réutilisations':'Non disponible'],['Cache TMDB',d.cache?.tmdb?d.cache.tmdb.entries+' entrées · '+d.cache.tmdb.hits+' réutilisations':'Non disponible']]){const card=el('div');card.className='crc-metric';card.append(el('span',name),el('strong',String(value)));target.append(card)}}catch(err){if(e===epoch)target.textContent=err.message}}
+ $('[data-test-sources]').onclick=async()=>{const btn=$('[data-test-sources]');btn.disabled=true;const result=$('[data-test-result]');result.textContent='Test en cours…';try{const d=await req('MediaSupport/admin/test-sources','POST');result.textContent='IMDb : '+d.imdb+' · TMDB : '+d.tmdb}catch(e){result.textContent=e.message}finally{btn.disabled=false}};
+ $('[data-restore]').onclick=async()=>{if(busy)return;const file=$('[data-restore-file]').files[0];if(!file||file.size>20000000){msg('Sélectionnez un fichier JSON de moins de 20 Mo.',true);return}if(!confirm('Remplacer toutes les demandes, tous les signalements et leurs paramètres par cette sauvegarde ?'))return;busy=true;try{const data=JSON.parse(await file.text());await req('MediaSupport/admin/restore','POST',data);$('[data-restore-file]').value='';msg('Sauvegarde restaurée.')}catch(e){msg(e.message,true)}finally{busy=false}};
+ function refresh(){msg('');if(tab==='general')load();else if(tab==='stats')loadStats();else if(tab==='diagnostic')loadDiagnostic();else epoch++}
+ page.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{if(busy)return;tab=btn.dataset.tab;page.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===btn)));page.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==tab);refresh()});
+ $('[data-refresh]').onclick=refresh;
+ load();
+})();
+</script>
+</div></body></html>

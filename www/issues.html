@@ -1,0 +1,37 @@
+<div data-ms-issues class="ms-issues">
+<style>
+.ms-issues{max-width:1220px;margin:0 auto;padding:1.2rem 0 3rem;color:inherit}.ms-issues *{box-sizing:border-box}.ms-issues [hidden]{display:none!important}.ms-issues h1{font-size:2rem;margin:.5rem 0 1.2rem}.ms-issues h2{margin:.4rem 0 .8rem;font-size:1.3rem}.ms-issues button,.ms-issues select,.ms-issues input,.ms-issues textarea{font:inherit;color:inherit;background:#8882;border:1px solid #8886;border-radius:6px;padding:.65rem .8rem;max-width:100%;min-width:0}.ms-issues button{cursor:pointer}.ms-issues button:hover{background:#8884}.ms-issues button:disabled{opacity:.5;cursor:default}.ms-issues .ms-primary{background:#087faf;color:#fff;border-color:#087faf}.ms-issues select option{background:#222;color:#eee}.ms-issues .ms-panel{border:1px solid #8885;background:#8881;border-radius:10px;padding:1rem;margin:.75rem 0}.ms-issues .ms-muted{opacity:.75;font-size:.9em}.ms-issues .ms-field{display:flex;flex-direction:column;gap:.35rem;margin:.75rem 0}.ms-issues textarea{resize:vertical;min-height:110px}.ms-issues .ms-row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.ms-issues .ms-tabs{border-bottom:1px solid #8886;margin:1.3rem 0 .8rem}.ms-issues .ms-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none}.ms-issues .ms-tabs button[aria-selected=true]{border-color:#00a4dc;font-weight:600}.ms-issues .ms-group{border:1px solid #8885;border-radius:9px;padding:1rem;margin:.7rem 0;background:#8881}.ms-issues summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}.ms-issues .ms-case{border-top:1px solid #8884;margin-top:.7rem;padding-top:.7rem}.ms-issues .ms-description{white-space:pre-wrap;overflow-wrap:anywhere}.ms-issues .ms-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.5rem;margin:.65rem 0}.ms-issues .ms-context div{min-width:0;overflow-wrap:anywhere}.ms-issues .ms-context b{display:block;font-size:.85em;opacity:.72}.ms-issues .ms-badge{border-radius:8px;padding:.25rem .55rem;font-size:.85em;background:#8883}.ms-issues .ms-warn{color:#e5b35d;background:#e5b35d20}.ms-issues .ms-ok{color:#65cc9a;background:#65cc9a20}.ms-issues [data-ms-message]{min-height:1.3em;margin:.55rem 0}.ms-issues .ms-error{color:#e98686}.ms-issues .ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.7rem}.ms-issues .ms-metric strong{display:block;font-size:1.7rem}.ms-issues .ms-detail{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.ms-issues .ms-bar{height:5px;border-radius:4px;background:#8883;margin:.35rem 0 .7rem;overflow:hidden}.ms-issues .ms-bar div{background:#00a4dc;height:100%}.ms-issues .ms-search{margin:.6rem 0}.ms-issues .ms-search input{flex:1}
+</style>
+<h1>Signalements</h1>
+<button type="button" class="ms-primary" data-ms-new>Signaler un problème global</button>
+<section class="ms-panel" data-ms-form hidden>
+<h2>Signalement global</h2>
+<form data-ms-entry>
+<label class="ms-field">Titre<input name="title" required maxlength="150"></label>
+<label class="ms-field">Explication<textarea name="explanation" required maxlength="4000"></textarea></label>
+<p class="ms-muted">Les informations de votre session sont jointes automatiquement.</p>
+<div class="ms-row"><button type="submit" class="ms-primary">Envoyer</button><button type="button" data-ms-cancel>Annuler</button></div>
+</form>
+</section>
+<p data-ms-message role="status" aria-live="polite"></p>
+<section data-ms-mine class="ms-panel" hidden>
+<div class="ms-row" style="justify-content:space-between"><h2>Mes signalements</h2><button type="button" data-ms-mine-refresh>Actualiser</button></div>
+<div data-ms-mine-list></div>
+</section>
+<section data-ms-admin hidden>
+<nav class="ms-row ms-tabs" aria-label="Traitement des signalements">
+<button type="button" data-ms-tab="active" aria-selected="true">À traiter</button>
+<button type="button" data-ms-tab="history" aria-selected="false">Historique</button>
+<button type="button" data-ms-tab="stats" aria-selected="false">Statistiques</button>
+<button type="button" data-ms-tab="settings" aria-selected="false">Configuration</button>
+</nav>
+<div data-ms-controls class="ms-row"><button type="button" data-ms-refresh>Actualiser</button><button type="button" data-ms-reconcile>Vérifier les nouvelles versions</button></div>
+<div data-ms-list></div>
+<section data-ms-stats hidden></section>
+<section data-ms-settings class="ms-panel" hidden>
+<label class="ms-field">Durée d'affichage après résolution (jours)<input data-ms-days type="number" min="0" max="365" value="12"></label>
+<button type="button" class="ms-primary" data-ms-save>Enregistrer</button>
+</section>
+</section>
+<!--MEDIA_SUPPORT_SCRIPT-->
+</div>

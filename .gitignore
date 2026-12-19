@@ -1,0 +1,9 @@
+bin/
+obj/
+node_modules/
+*.user
+*.bak
+*.tmp
+requests.json
+issues.json
+*.damaged-*

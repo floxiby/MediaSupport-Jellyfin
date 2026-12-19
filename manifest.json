@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "5504e762-c80d-4c12-8afa-738f7bd4f9bd",
+    "name": "Media Support",
+    "overview": "Demandes de contenu et signalements pour Jellyfin",
+    "description": "Demandes, votes, recherche IMDb (OMDb) et TMDB simultanée, signalements de contenus et globaux, traitement et statistiques administrateur. Dépendances : Plugin Pages et JavaScript Injector.",
+    "owner": "floxiby",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/floxiby/MediaSupport-Jellyfin/main/thumb.png",
+    "versions": [
+      {
+        "version": "0.6.1.0",
+        "changelog": "0.6.1 : stabilisation du stockage, protection des écritures, analyses mutualisées et réduction des requêtes et événements redondants.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://raw.githubusercontent.com/floxiby/MediaSupport-Jellyfin/main/dist/MediaSupport-0.6.1-TEST.zip",
+        "checksum": "b69929be8e5d89ef3f8a96d69bd8aa5b",
+        "timestamp": "2026-12-19T14:58:09.621660+00:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "guid": "5504e762-c80d-4c12-8afa-738f7bd4f9bd",
+  "name": "Media Support",
+  "overview": "Demandes de contenu et signalements pour Jellyfin",
+  "description": "Demandes, votes, recherche IMDb (OMDb) et TMDB simultanée, signalements de contenus et globaux, traitement et statistiques administrateur. Dépendances : Plugin Pages et JavaScript Injector.",
+  "owner": "floxiby",
+  "category": "General",
+  "version": "0.6.1.0",
+  "targetAbi": "12.4.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "changelog": "0.6.1 : stabilisation du stockage, protection des écritures, analyses mutualisées et réduction des requêtes et événements redondants.",
+  "imagePath": "thumb.png"
+}

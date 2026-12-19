@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.6.1.0</Version>
+    <Authors>floxiby</Authors>
+    <AssemblyName>Jellyfin.Plugin.MediaSupport</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0" ExcludeAssets="runtime" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Compile Remove="tests/**/*.cs" />
+    <EmbeddedResource Include="www/page-common.js" LogicalName="ContentRequests.page-common.js" />
+    <EmbeddedResource Include="www/requests.js" LogicalName="ContentRequests.requests.js" />
+    <EmbeddedResource Include="www/issues.js" LogicalName="ContentRequests.issues.js" />
+    <EmbeddedResource Include="www/requests.html" LogicalName="ContentRequests.requests.html" />
+    <EmbeddedResource Include="www/issues.html" LogicalName="ContentRequests.issues.html" />
+    <EmbeddedResource Include="www/media-support.js" LogicalName="ContentRequests.media-support.js" />
+    <EmbeddedResource Include="www/config.html" LogicalName="ContentRequests.config.html" />
+  </ItemGroup>
+</Project>

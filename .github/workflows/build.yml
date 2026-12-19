@@ -1,0 +1,71 @@
+name: Build Media Support
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: dotnet build ContentRequests.csproj -c Release
+      - run: dotnet run --project tests/ContentRequests.Tests.csproj -c Release
+      - run: npm install --prefix "$RUNNER_TEMP/media-support-tests" --no-save jsdom@31.3.0
+      - run: JSDOM_MODULE="$RUNNER_TEMP/media-support-tests/node_modules/jsdom" node tests/ui.test.cjs
+      - name: Validate published catalogue and archive
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, zipfile
+          from pathlib import Path
+          meta=json.loads(Path("meta.json").read_text())
+          entry=json.loads(Path("manifest.json").read_text())[0]
+          version=entry["versions"][0]
+          archive=Path("dist") / version["sourceUrl"].split("/")[-1]
+          assert entry["guid"] == meta["guid"]
+          assert version["version"] == meta["version"]
+          assert version["targetAbi"] == meta["targetAbi"]
+          assert hashlib.md5(archive.read_bytes()).hexdigest() == version["checksum"]
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert json.loads(z.read("meta.json")) == meta
+              assert "Jellyfin.Plugin.MediaSupport.dll" in z.namelist()
+          PY
+      - name: Package clean build
+        run: |
+          mkdir -p package
+          cp bin/Release/net10.0/Jellyfin.Plugin.MediaSupport.dll meta.json thumb.png README.md INTEGRATION.md LICENSE www/media-support.js package/
+          (cd package && zip ../MediaSupport-build.zip *)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MediaSupport-build
+          path: MediaSupport-build.zip
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish validated test package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c "import json; print(json.load(open('meta.json'))['version'])")
+          tag="v${version%.0}"
+          archive=$(python3 -c "import json; print('dist/'+json.load(open('manifest.json'))[0]['versions'][0]['sourceUrl'].split('/')[-1])")
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; not overwriting."
+            exit 0
+          fi
+          notes=$(python3 -c "import json; print(json.load(open('meta.json'))['changelog'])")
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --prerelease --title "Media Support ${version%.0} TEST" --notes "$notes"
